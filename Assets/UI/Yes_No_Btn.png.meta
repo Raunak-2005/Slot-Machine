@@ -52,7 +52,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -141,15 +141,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Yes_No_Btn_0
+      name: Yes_Btn_0
       rect:
         serializedVersion: 2
-        x: 69
-        y: 464
-        width: 373
-        height: 144
+        x: 0
+        y: 460
+        width: 495
+        height: 230
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -163,15 +163,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Yes_No_Btn_1
+      name: No_Btn_0
       rect:
         serializedVersion: 2
-        x: 547
-        y: 464
-        width: 373
-        height: 144
+        x: 495
+        y: 460
+        width: 495
+        height: 230
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -185,15 +185,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Yes_No_Btn_2
+      name: Yes_Btn_1
       rect:
         serializedVersion: 2
-        x: 69
-        y: 273
-        width: 373
-        height: 144
+        x: 0
+        y: 229
+        width: 495
+        height: 230
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -207,15 +207,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Yes_No_Btn_3
+      name: No_Btn_1
       rect:
         serializedVersion: 2
-        x: 547
-        y: 273
-        width: 373
-        height: 144
+        x: 495
+        y: 231
+        width: 495
+        height: 230
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -229,15 +229,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Yes_No_Btn_4
+      name: Yes_Btn_2
       rect:
         serializedVersion: 2
-        x: 69
-        y: 82
-        width: 373
-        height: 144
+        x: 1
+        y: 0
+        width: 495
+        height: 230
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -251,15 +251,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Yes_No_Btn_5
+      name: No_Btn_2
       rect:
         serializedVersion: 2
-        x: 547
-        y: 82
-        width: 373
-        height: 144
+        x: 495
+        y: 0
+        width: 495
+        height: 230
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -276,7 +276,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 8dcb2c5cde6bcfa4ab17dc3dffcc7650
     internalID: 0
     vertices: []
     indices: 
@@ -284,14 +284,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":3.0},"gridSpriteSize":{"x":495.0,"y":230.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Yes_No_Btn_0: 5739530818460350163
-      Yes_No_Btn_1: -6555535889777328244
-      Yes_No_Btn_2: 1113226478746273375
-      Yes_No_Btn_3: -277703781793936374
-      Yes_No_Btn_4: -789108114507029827
-      Yes_No_Btn_5: -6888157879523106966
+      No_Btn_0: -6555535889777328244
+      No_Btn_1: -277703781793936374
+      No_Btn_2: -6888157879523106966
+      Yes_Btn_0: 5739530818460350163
+      Yes_Btn_1: 1113226478746273375
+      Yes_Btn_2: -789108114507029827
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
