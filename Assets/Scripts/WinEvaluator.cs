@@ -12,9 +12,9 @@ namespace SlotGame
                 return 0;
             }
             SymbolData firstSym = result[0];
-            for (int i = 1; i < results.Count; i++)
+            for (int i = 1; i < result.Count; i++)
             {
-                if (results[i] != firstSym)
+                if (result[i] != firstSym)
                 {
                     return 0;
                 }

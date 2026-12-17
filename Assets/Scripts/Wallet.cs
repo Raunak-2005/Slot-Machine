@@ -7,8 +7,8 @@ namespace SlotGame
     {
         public event Action<int> BalanceChanged;
         public event Action<int> BetChanged;
-        private readonly int[] _betsteps;
-        private int _betindex;
+        private readonly int[] _betSteps;
+        private int _betIndex;
         public int Balance { get; private set;}
         public int CurrentBet => _betSteps[_betIndex];
         public int MinBet => _betSteps[0];
@@ -40,17 +40,17 @@ namespace SlotGame
         private void SetBetIndex(int index)
         {
             int clampind = Math.Clamp(index, 0, _betSteps.Length - 1);
-            if(clampedIndex == _betIndex)
+            if(clampind == _betIndex)
             {
                 return;
             }
-            _betIndex = clampedIndex;
+            _betIndex = clampind;
             BetChanged?.Invoke(CurrentBet);
         }
         private void SetBalance(int value)
         {
             Balance = value;
-            BalaneChanged?.Invoke(Balance);
+            BalanceChanged?.Invoke(Balance);
         }
     }
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 118fe6b8db994dc468fb7027593fa553, type: 3}
   m_Name: SymbolSeven
   m_EditorClassIdentifier: Assembly-CSharp::SymbolData.SymbolData
-  _displayName: 
-  _sprite: {fileID: 0}
-  _payoutMult: 1
-  _spawnWeight: 1
+  _displayName: Seven
+  _sprite: {fileID: 2193077994593488821, guid: 85e90c90159205e45a8e7620a617e17f, type: 3}
+  _payoutMult: 100
+  _spawnWeight: 10

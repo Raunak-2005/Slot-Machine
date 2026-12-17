@@ -1,4 +1,3 @@
-using UnityEngine;
 using System;
 using System.Collections.Generic;
 
@@ -12,7 +11,7 @@ namespace SlotGame
         public SpinResultGenerator(IReadOnlyList<SymbolData> symbols, int? seed = null)
         {
             _symbols = symbols;
-            _random = seed.HasValue ? new Randm(seed.Value) : new Random();
+            _rand = seed.HasValue ? new Random(seed.Value) : new Random();
             foreach (SymbolData symbol in symbols)
             {
                 _totweight += symbol.SpawnWeight;
@@ -23,14 +22,14 @@ namespace SlotGame
             var result = new SymbolData[rollcount];
             for (int i = 0; i < rollcount; i++)
             {
-                result[i] PickWeightedSymbol();
+                result[i] = PickWeightedSymbol();
 
             }
             return result;
         }
         private SymbolData PickWeightedSymbol()
         {
-            int roll = _random.Next(_totweight);
+            int roll = _rand.Next(_totweight);
             foreach (SymbolData symbol in _symbols)
             {
                 if (roll < symbol.SpawnWeight)

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SymbolData
+namespace SlotGame
 {
     [CreateAssetMenu(fileName = "SymbolData", menuName = "Slot/Symbol Data")]
     public class SymbolData: ScriptableObject
