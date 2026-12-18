@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SlotGame
 {
@@ -19,16 +20,16 @@ namespace SlotGame
         private WinEvaluator _wineval;
         public event Action SpinStarted;
         public event Action<SymbolData[], int> SpinCompleted;
-        public event Action InsufficientBalance;
         public event Action BalanceRefilled;
         public Wallet Wallet {get;private set;}
         public IReadOnlyList<SymbolData> Symbols => _symbols;
         public bool isspinning {get; private set;}
+        public IReadOnlyList<int> BetSteps => _betsteps;
         private void Awake()
         {
             _resultGen = new SpinResultGenerator(_symbols, _useseed?_seed:(int?)null);
             _wineval = new WinEvaluator();
-            Wallet = new Wallet(_startbalance,_betsteps);
+            Wallet = new Wallet(_startbalance);
         }
         private void Start()
         {
@@ -37,29 +38,16 @@ namespace SlotGame
                 slot.Initialize(_symbols);
             }
         }
-        [ContextMenu("Debug: Spin")]
-        public void RequestSpin()
+        public void RequestSpin(int bet)
         {
-            if (isspinning)
+            if (isspinning || !Wallet.TryPlaceBet(bet))
             {
-                return;
-            }
-            int bet = Wallet.CurrentBet;
-            if(!Wallet.TryPlaceBet())
-            {
-                HandleCantAffordBet();
                 return;
             }
             StartCoroutine(SpinRoutine(bet));
         }
-        public void IncreaseBet()
-        {
-            if(!isspinning) Wallet.IncreaseBet();
-        }
-        public void DecreaseBet()
-        {
-            if(!isspinning) Wallet.DecreaseBet();
-        }
+        [ContextMenu("Debug: Spin")]
+        private void DebugSpin() => RequestSpin(_betsteps.Min());
         private IEnumerator SpinRoutine(int bet)
         {
             isspinning = true;
@@ -80,17 +68,14 @@ namespace SlotGame
             Wallet.AddWinnings(payout);
             isspinning = false;
             SpinCompleted?.Invoke(result,payout);
+            RefillIfOutOfCredits();
         }
-        private void HandleCantAffordBet()
+        private void RefillIfOutOfCredits()
         {
-            if(Wallet.Balance < Wallet.MinBet)
+            if (Wallet.Balance < _betsteps.Min())
             {
                 Wallet.Refill(_startbalance);
                 BalanceRefilled?.Invoke();
-            }
-            else
-            {
-                InsufficientBalance?.Invoke();
             }
         }
         private bool AreAllSlotsStopped()

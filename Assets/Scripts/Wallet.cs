@@ -6,25 +6,19 @@ namespace SlotGame
     public class Wallet
     {
         public event Action<int> BalanceChanged;
-        public event Action<int> BetChanged;
-        private readonly int[] _betSteps;
-        private int _betIndex;
         public int Balance { get; private set;}
-        public int CurrentBet => _betSteps[_betIndex];
-        public int MinBet => _betSteps[0];
-        public bool BetAfford => Balance >= CurrentBet;
-        public Wallet (int startingBalance, int[] betSteps)
+        public Wallet (int startingBalance)
         {
             Balance = startingBalance;
-            _betSteps = betSteps;
         }
-        public bool TryPlaceBet()
+        public bool CanAfford(int amount) => amount > 0 && Balance >= amount;
+        public bool TryPlaceBet(int amount)
         {
-            if(!BetAfford)
+            if(!CanAfford(amount))
             {
                 return false;
             }
-            SetBalance(Balance - CurrentBet);
+            SetBalance(Balance - amount);
             return true;
         }
         public void AddWinnings(int amount)
@@ -35,18 +29,6 @@ namespace SlotGame
             }
         }
         public void Refill(int amount) => SetBalance(amount);
-        public void IncreaseBet() => SetBetIndex(_betIndex+1);
-        public void DecreaseBet() => SetBetIndex(_betIndex-1);
-        private void SetBetIndex(int index)
-        {
-            int clampind = Math.Clamp(index, 0, _betSteps.Length - 1);
-            if(clampind == _betIndex)
-            {
-                return;
-            }
-            _betIndex = clampind;
-            BetChanged?.Invoke(CurrentBet);
-        }
         private void SetBalance(int value)
         {
             Balance = value;
