@@ -15,4 +15,4 @@ MonoBehaviour:
   _displayName: Bar
   _sprite: {fileID: -4945717182177459964, guid: 5878ea3dab7c8e04bbe1e52f0ed192b6, type: 3}
   _payoutMult: 25
-  _spawnWeight: 100
+  _spawnWeight: 20
